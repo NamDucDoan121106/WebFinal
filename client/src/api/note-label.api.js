@@ -1,27 +1,11 @@
 import http from "./http.js";
 
-export const noteSearchApi = {
-    search({
-        keyword = "",
-        labelIds = [],
-        signal
-    } = {}) {
-        return http.get("/notes", {
-            params: {
-                ...(keyword.trim()
-                    ? {
-                        q: keyword.trim()
-                    }
-                    : {}),
-
-                ...(labelIds.length > 0
-                    ? {
-                        labels: labelIds.join(",")
-                    }
-                    : {})
-            },
-
-            signal
-        });
-    }
+// PUT /api/notes/:id/labels  { label_ids: [1, 2] }
+// An empty array removes every label from the note.
+export const noteLabelApi = {
+  update(noteId, labelIds) {
+    return http.put(`/notes/${noteId}/labels`, {
+      label_ids: labelIds,
+    });
+  },
 };
