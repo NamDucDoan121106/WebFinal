@@ -1,4 +1,3 @@
-import UnverifiedBanner from "./UnverifiedBanner.jsx";
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./AuthContext.jsx";
 
@@ -29,11 +28,7 @@ export default function ProtectedRoute() {
         return <Navigate to="/login" replace />;
     }
 
-    return (
-    <>
-        <UnverifiedBanner />
-
-        <Outlet />
-    </>
-);
+    // The verification banner is shown by AppLayout (Member C),
+    // so it appears once on every protected page.
+    return <Outlet />;
 }

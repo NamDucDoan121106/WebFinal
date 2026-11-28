@@ -1,0 +1,15 @@
+.note-status-icons {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.note-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ui-surface-2);
+    font-size: 13px;
+}
