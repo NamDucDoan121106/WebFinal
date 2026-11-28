@@ -1,0 +1,29 @@
+.lock-help {
+    margin-top: 0;
+    font-size: 14px;
+}
+
+.lock-password-input {
+    display: flex;
+    gap: 6px;
+}
+
+.lock-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.lock-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 600px) {
+    .lock-actions .ui-button {
+        flex: 1;
+    }
+}
