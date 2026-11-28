@@ -1,0 +1,131 @@
+.ai-summary {
+    padding: 12px;
+    border: 1px dashed var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface-2);
+}
+
+.ai-summary-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ai-summary-text {
+    margin-top: 10px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.ai-hint {
+    margin: 8px 0 0;
+    font-size: 13px;
+}
+
+.ai-dim {
+    opacity: 0.55;
+}
+
+.ai-page {
+    max-width: 860px;
+    margin-left: 0;
+}
+
+.ai-ask-form {
+    margin-bottom: 16px;
+}
+
+.ai-question {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.ai-ask-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.ai-answer {
+    padding: 18px;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+}
+
+.ai-asked {
+    margin: 0 0 10px;
+    color: var(--ui-muted);
+    font-weight: 600;
+}
+
+.ai-answer-text {
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+.ai-cite {
+    margin: 0 1px;
+    color: var(--ui-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.ai-cite:hover,
+.ai-cite:focus-visible {
+    text-decoration: underline;
+}
+
+.ai-ref-title {
+    margin: 20px 0 8px;
+    font-size: 15px;
+}
+
+.ai-refs {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ai-ref {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    color: var(--ui-text);
+    text-decoration: none;
+}
+
+.ai-ref:hover,
+.ai-ref:focus-visible {
+    border-color: var(--ui-primary);
+    background: var(--ui-surface-2);
+}
+
+.ai-ref-index {
+    color: var(--ui-primary);
+    font-weight: 700;
+}
+
+.ai-ref-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ai-ref-body small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

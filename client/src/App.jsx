@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import { BrowserRouter, Routes, Route, Navigate, Link } from "react-router-dom";
 
 import { AuthProvider, useAuth } from "./auth/AuthContext.jsx";
@@ -7,7 +5,6 @@ import { AuthProvider, useAuth } from "./auth/AuthContext.jsx";
 import AuthPage from "./auth/AuthPages.jsx";
 import ProtectedRoute from "./auth/ProtectedRoute.jsx";
 import VerifyPage from "./auth/VerifyPage.jsx";
-import UnverifiedBanner from "./auth/UnverifiedBanner.jsx";
 import ForgotPassword from "./auth/ForgotPassword.jsx";
 
 import ProfilePage from "./account/ProfilePage.jsx";
@@ -17,6 +14,12 @@ import PreferencesProvider from "./account/PreferencesProvider.jsx";
 
 import LabelsPage from "./labels/LabelsPage.jsx";
 
+// Member C: layout, sharing, AI
+import AppLayout from "./layout/AppLayout.jsx";
+import SharedWithMePage from "./sharing/SharedWithMePage.jsx";
+import AskAIPage from "./ai/AskAIPage.jsx";
+import "./security/unlockStore.js";
+
 import "./App.css";
 import "./auth/auth.css";
 
@@ -24,119 +27,22 @@ import "./auth/auth.css";
 // DASHBOARD
 // ==========================================
 
+// Temporary home (Member A). Member B replaces this
+// with the notes grid/list page; layout comes from AppLayout.
 function Dashboard() {
-  const { user, notice, logout } = useAuth();
-
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
-
-  const initial = (user?.display_name || "U").charAt(0).toUpperCase();
-
-  async function handleLogout() {
-    if (submitting) return;
-
-    setError("");
-    setSubmitting(true);
-
-    try {
-      await logout();
-    } catch (err) {
-      setError(
-        err.response?.data?.message || "Unable to sign out. Please try again.",
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  const { user, notice } = useAuth();
 
   return (
-    <div className="workspace-layout">
-      {/* ==================================
-          SIDEBAR
-          ================================== */}
+    <div className="workspace-main">
+        <header className="page-heading">
+          <h1>Welcome, {user?.display_name || "User"}!</h1>
 
-      <aside className="workspace-sidebar">
-        <Link to="/" className="workspace-brand">
-          Note App
-        </Link>
-
-        <div className="workspace-menu">
-          <span className="workspace-menu-label">WORKSPACE</span>
-
-          <Link to="/" className="workspace-link active">
-            Dashboard
-          </Link>
-
-          <span className="workspace-link disabled" aria-disabled="true">
-            My Notes
-            <small>Coming soon</small>
-          </span>
-
-          <Link to="/labels" className="workspace-link">
-            Manage Labels
-          </Link>
-
-          <span className="workspace-menu-label">ACCOUNT</span>
-
-          <Link to="/profile" className="workspace-link">
-            My Profile
-          </Link>
-
-          <Link to="/change-password" className="workspace-link">
-            Change Password
-          </Link>
-
-          <Link to="/preferences" className="workspace-link">
-            Preferences
-          </Link>
-        </div>
-
-        <button
-          type="button"
-          className="workspace-logout"
-          onClick={handleLogout}
-          disabled={submitting}
-        >
-          {submitting ? "Signing out..." : "Sign out"}
-        </button>
-      </aside>
-
-      {/* ==================================
-          MAIN CONTENT
-          ================================== */}
-
-      <main className="workspace-main">
-        <header className="workspace-header">
-          <div>
-            <h1>Welcome, {user?.display_name || "User"}!</h1>
-
-            <p>Manage your account and personal workspace.</p>
-          </div>
-
-          <Link
-            to="/profile"
-            className="workspace-avatar"
-            aria-label="Open profile"
-          >
-            {user?.avatar_url ? (
-              <img src={user.avatar_url} alt="User avatar" />
-            ) : (
-              initial
-            )}
-          </Link>
+          <p className="ui-muted">Manage your account and personal workspace.</p>
         </header>
-
-        <UnverifiedBanner />
 
         {notice && (
           <div className="auth-success" role="status">
             {notice}
-          </div>
-        )}
-
-        {error && (
-          <div className="auth-error" role="alert">
-            {error}
           </div>
         )}
 
@@ -254,7 +160,6 @@ function Dashboard() {
             <span className="workspace-coming-soon">Coming soon</span>
           </div>
         </section>
-      </main>
     </div>
   );
 }
@@ -288,15 +193,25 @@ export default function App() {
             {/* PROTECTED ROUTES */}
 
             <Route element={<ProtectedRoute />}>
-              <Route path="/" element={<Dashboard />} />
+              <Route element={<AppLayout />}>
+                <Route path="/" element={<Dashboard />} />
 
-              <Route path="/profile" element={<ProfilePage />} />
+                {/* Member B: open NoteEditor for this id
+                    (used by "Shared with me" and Ask AI references). */}
+                <Route path="/notes/:id" element={<Dashboard />} />
 
-              <Route path="/change-password" element={<ChangePasswordPage />} />
+                <Route path="/shared" element={<SharedWithMePage />} />
 
-              <Route path="/preferences" element={<PreferencesPage />} />
+                <Route path="/ask" element={<AskAIPage />} />
 
-              <Route path="/labels" element={<LabelsPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
+
+                <Route path="/change-password" element={<ChangePasswordPage />} />
+
+                <Route path="/preferences" element={<PreferencesPage />} />
+
+                <Route path="/labels" element={<LabelsPage />} />
+              </Route>
             </Route>
 
             {/* FALLBACK ROUTE */}
