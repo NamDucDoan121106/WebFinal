@@ -27,7 +27,18 @@ const envSchema = z.object({
     MAIL_PROVIDER: z.enum([
         "smtp",
         "gmail-api"
-    ]).default("smtp")
+    ]).default("smtp"),
+
+    // MEMBER C - AI FEATURES
+    GEMINI_API_KEY: z.string().optional(),
+
+    GEMINI_MODEL: z.string()
+        .optional()
+        .transform(value => value?.trim() || "gemini-flash-latest"),
+
+    GEMINI_EMBEDDING_MODEL: z.string()
+        .optional()
+        .transform(value => value?.trim() || "gemini-embedding-001")
 });
 
 const result = envSchema.safeParse(process.env);

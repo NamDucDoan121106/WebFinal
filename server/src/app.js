@@ -11,6 +11,12 @@ import cookieParser from "cookie-parser";
 import { env } from "./config/env.js";
 
 import authRoutes from "./routes/auth.routes.js";
+
+import {
+    noteAdvancedRouter,
+    sharedRouter,
+    aiRouter
+} from "./routes/note-advanced.routes.js";
 import userRoutes from "./routes/user.routes.js";
 
 import {
@@ -140,6 +146,18 @@ app.use("/api/labels", (req, res, next) => {
 app.use("/api/labels", labelRoutes);
 
 app.use("/api/notes", noteLabelRoutes);
+
+// Member C: password protection, sharing, AI.
+for (const prefix of ["/api/notes", "/api/shared-with-me", "/api/ai"]) {
+    app.use(prefix, (req, res, next) => {
+        res.set("Cache-Control", "no-store");
+        next();
+    });
+}
+
+app.use("/api/notes", noteAdvancedRouter);
+app.use("/api/shared-with-me", sharedRouter);
+app.use("/api/ai", aiRouter);
 // ==========================================
 // FUTURE MODULES
 // ==========================================
@@ -147,7 +165,6 @@ app.use("/api/notes", noteLabelRoutes);
 // app.use("/api/labels", labelRoutes);
 // app.use("/api/notes", noteRoutes);
 // app.use("/api/attachments", attachmentRoutes);
-// app.use("/api/shares", shareRoutes);
 
 // ==========================================
 // UNKNOWN ROUTES
