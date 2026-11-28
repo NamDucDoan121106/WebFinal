@@ -153,3 +153,37 @@ export const changePasswordLimiter = rateLimit({
         message: "Too many password change attempts. Try again later."
     }
 });
+// MEMBER C - Limit note password attempts per user and note.
+export const notePasswordLimiter = rateLimit({
+    windowMs: 10 * 60 * 1000,
+    limit: 10,
+
+    skipSuccessfulRequests: true,
+
+    keyGenerator: req =>
+        `note:${req.auth?.userId || "guest"}:${req.params.id}`,
+
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+
+    message: {
+        success: false,
+        message: "Too many wrong note passwords. Try again in a few minutes."
+    }
+});
+
+// MEMBER C - Limit AI requests (LLM calls cost quota).
+export const aiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 10,
+
+    keyGenerator: req => `ai:${req.auth?.userId || "guest"}`,
+
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+
+    message: {
+        success: false,
+        message: "Too many AI requests. Please wait a moment."
+    }
+});
