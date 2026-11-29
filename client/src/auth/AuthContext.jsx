@@ -8,6 +8,10 @@ import {
 } from "react";
 
 import { authApi } from "../api/auth.api.js";
+import { rememberOfflineIdentity, readOfflineIdentity, forgetOfflineIdentity, OFFLINE_GATE } from "./offline-session.js";
+
+import { clearAllUnlockTokens } from "../security/unlockStore.js";
+import { disconnectSocket } from "../realtime/socket.js";
 
 const AuthContext = createContext(null);
 
@@ -20,6 +24,9 @@ export function AuthProvider({ children }) {
     });
 
     const requestVersion = useRef(0);
+    const signingOut = useRef(false);
+    const statusRef = useRef(session.status);
+    statusRef.current = session.status;
 
     // ==========================================
     // INVALIDATE OLD REQUESTS
@@ -35,6 +42,7 @@ export function AuthProvider({ children }) {
 
     const refresh = useCallback(async () => {
 
+        if (signingOut.current) return;
         const version = ++requestVersion.current;
 
         try {
@@ -45,6 +53,7 @@ export function AuthProvider({ children }) {
                 return;
             }
 
+            rememberOfflineIdentity(response.data.data);
             setSession(previous => ({
                 ...previous,
                 user: response.data.data,
@@ -57,24 +66,22 @@ export function AuthProvider({ children }) {
                 return;
             }
 
-            if (error.response?.status === 401) {
-
-                setSession({
-                    user: null,
-                    status: "guest",
-                    notice: ""
+            if ([401, 403].includes(error.response?.status)) {
+                forgetOfflineIdentity();
+                clearAllUnlockTokens(); disconnectSocket();
+                setSession({ user: null, status: "guest", notice: "" });
+            } else if (!error.response) {
+                // A cold start may recover a local workspace, but never an authenticated route.
+                const cached = readOfflineIdentity();
+                setSession(previous => {
+                    if (previous.status === "authenticated" && previous.user) return previous;
+                    if (cached && (!navigator.onLine || previous.status === "offline")) {
+                        return { user: cached, status: "offline", notice: "" };
+                    }
+                    return { user: null, status: "error", notice: "" };
                 });
-
             } else {
-
-                setSession(previous => ({
-                    ...previous,
-
-                    status: previous.user
-                        ? "authenticated"
-                        : "error"
-                }));
-
+                setSession({ user: null, status: "error", notice: "" });
             }
         }
 
@@ -88,7 +95,16 @@ export function AuthProvider({ children }) {
 
         refresh();
 
-        const handleFocus = () => refresh();
+        // The offline workspace controls reconnection so an open draft is not unmounted.
+        const handleFocus = () => { if (statusRef.current !== "offline") void refresh(); };
+        const handleStorage = event => {
+            if (statusRef.current === "offline" && (event.key === OFFLINE_GATE || event.key === null) && !readOfflineIdentity()) {
+                invalidateRequests();
+                setSession(previous => previous.status === "offline"
+                    ? { user: null, status: "error", notice: "" } : previous);
+            }
+        };
+        window.addEventListener("storage", handleStorage);
 
         window.addEventListener(
             "focus",
@@ -98,6 +114,7 @@ export function AuthProvider({ children }) {
         return () => {
 
             invalidateRequests();
+            window.removeEventListener("storage", handleStorage);
 
             window.removeEventListener(
                 "focus",
@@ -115,6 +132,7 @@ export function AuthProvider({ children }) {
     function applyAuthResponse(response) {
 
         invalidateRequests();
+        rememberOfflineIdentity(response.data.data);
 
         setSession({
             user: response.data.data,
@@ -153,15 +171,16 @@ export function AuthProvider({ children }) {
 
     async function logout() {
 
-        await authApi.logout();
-
+        signingOut.current = true;
         invalidateRequests();
-
-        setSession({
-            user: null,
-            status: "guest",
-            notice: ""
-        });
+        forgetOfflineIdentity();
+        clearAllUnlockTokens(); disconnectSocket();
+        try {
+            await authApi.logout();
+            setSession({ user: null, status: "guest", notice: "" });
+        } finally {
+            signingOut.current = false;
+        }
     }
 
     // ==========================================
