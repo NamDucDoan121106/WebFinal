@@ -1,3 +1,4 @@
+import noteRoutes from "./routes/note.routes.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
@@ -158,6 +159,7 @@ for (const prefix of ["/api/notes", "/api/shared-with-me", "/api/ai"]) {
 app.use("/api/notes", noteAdvancedRouter);
 app.use("/api/shared-with-me", sharedRouter);
 app.use("/api/ai", aiRouter);
+app.use("/api/notes", noteRoutes);
 // ==========================================
 // FUTURE MODULES
 // ==========================================
