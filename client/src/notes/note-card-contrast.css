@@ -1,62 +1,108 @@
-/* ==========================================
-   NOTE CARD CONTRAST
-   Improve readability and visual interaction
-   ========================================== */
-
-/* Default note card */
-.app-main .nb-workspace .nb-card {
-    color: var(--ui-text, var(--account-text));
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        border-color 0.2s ease;
+/* Note Card contrast v2 — isolated from Orbit theme and other buttons. */
+.nb-workspace article.nb-card.nb-card-contrast-v2 {
+  --card-v2-ink: var(--ui-text, #172033);
+  --card-v2-divider: var(--ui-border, #cbd5e1);
+  --card-v2-pin-bg: #eef2ff;
+  --card-v2-pin-fg: #312e81;
+  --card-v2-pin-border: #818cf8;
+  --card-v2-pin-hover: #e0e7ff;
+  --card-v2-delete-bg: #fff1f2;
+  --card-v2-delete-fg: #881337;
+  --card-v2-delete-border: #fb7185;
+  --card-v2-delete-hover: #ffe4e6;
+  color: var(--card-v2-ink) !important;
+  gap: 10px;
+  min-width: 0;
+  min-height: 150px;
+  padding: 16px;
 }
-
-/* Note title */
-.app-main .nb-card .nb-note-body strong {
-    color: inherit;
-    font-weight: 700;
+:root[data-theme="dark"] .nb-workspace article.nb-card-contrast-v2:not(.nb-card-colored),
+.nb-workspace article.nb-card-contrast-v2.nb-card-dark {
+  --card-v2-pin-bg: #292e50;
+  --card-v2-pin-fg: #e0e7ff;
+  --card-v2-pin-border: #818cf8;
+  --card-v2-pin-hover: #393f69;
+  --card-v2-delete-bg: #4a2031;
+  --card-v2-delete-fg: #ffe4e6;
+  --card-v2-delete-border: #fb7185;
+  --card-v2-delete-hover: #64283e;
 }
-
-/* Note content */
-.app-main .nb-card .nb-note-body .nb-content {
-    color: inherit;
-    opacity: 0.95;
+.nb-workspace article.nb-card-contrast-v2.nb-card-colored {
+  --card-v2-divider: color-mix(in srgb, var(--card-v2-ink) 30%, transparent);
+  border-color: var(--card-v2-divider);
+  backdrop-filter: none;
 }
-
-/* Custom note colors */
-.app-main .nb-workspace .nb-card[style*="background"]
-.nb-note-body {
-    color: inherit;
+.nb-workspace article.nb-card-contrast-v2 .nb-note-body,
+.nb-workspace article.nb-card-contrast-v2 .nb-note-body:hover:not(:disabled) {
+  background: transparent !important;
+  color: var(--card-v2-ink) !important;
+  border: 0 !important;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 9px;
+  min-width: 0;
+  text-align: left;
 }
-
-/* Labels */
-.app-main .nb-card .nb-labels span {
-    color: inherit;
-    background: transparent;
-    border: 1px solid currentColor;
-    font-weight: 500;
+.nb-workspace article.nb-card-contrast-v2 .nb-note-body strong,
+.nb-workspace article.nb-card-contrast-v2 .nb-note-body .nb-content,
+.nb-workspace article.nb-card-contrast-v2 .nb-icons {
+  color: var(--card-v2-ink) !important;
+  overflow-wrap: anywhere;
 }
-
-/* Hover animation */
-.app-main .nb-workspace .nb-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.18);
+.nb-workspace article.nb-card-contrast-v2 .nb-note-body strong {
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.4;
+  max-width: 100%;
 }
-
-/* Keyboard accessibility */
-.app-main .nb-card .nb-note-body:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+.nb-workspace article.nb-card-contrast-v2 .nb-content { line-height: 1.55; }
+.nb-workspace article.nb-card-contrast-v2 .nb-labels span {
+  color: var(--card-v2-pin-fg) !important;
+  background: var(--card-v2-pin-bg) !important;
+  border-color: var(--card-v2-pin-border) !important;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
-
-/* Reduced motion accessibility */
+.nb-workspace article.nb-card-contrast-v2 .nb-card-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--card-v2-divider) !important;
+  gap: 8px;
+}
+.nb-workspace article.nb-card-contrast-v2 .nb-card-actions > div {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.nb-workspace article.nb-card-contrast-v2 .nb-card-actions button {
+  color: var(--card-v2-pin-fg) !important;
+  background: var(--card-v2-pin-bg) !important;
+  border: 1px solid var(--card-v2-pin-border) !important;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nb-workspace article.nb-card-contrast-v2 .nb-card-actions button:hover:not(:disabled) {
+  background: var(--card-v2-pin-hover) !important;
+}
+.nb-workspace article.nb-card-contrast-v2 .nb-card-actions button.nb-danger {
+  color: var(--card-v2-delete-fg) !important;
+  background: var(--card-v2-delete-bg) !important;
+  border-color: var(--card-v2-delete-border) !important;
+}
+.nb-workspace article.nb-card-contrast-v2 .nb-card-actions button.nb-danger:hover:not(:disabled) {
+  background: var(--card-v2-delete-hover) !important;
+}
+.nb-workspace article.nb-card-contrast-v2 button:focus-visible {
+  outline: 2px solid var(--card-v2-ink) !important;
+  outline-offset: 3px;
+}
 @media (prefers-reduced-motion: reduce) {
-    .app-main .nb-workspace .nb-card {
-        transition: none;
-    }
-
-    .app-main .nb-workspace .nb-card:hover {
-        transform: none;
-    }
+  .nb-workspace article.nb-card-contrast-v2,
+  .nb-workspace article.nb-card-contrast-v2 button { transition: none; }
 }
