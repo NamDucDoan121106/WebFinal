@@ -1,0 +1,532 @@
+/* ==========================================
+   MEMBER C - ORBIT SKIN (UI/UX + responsive, rubric 29-30)
+   One visual language for every page inside AppLayout:
+   space glass panels, star accents, consistent buttons.
+   Only styling here: no behaviour changes for A or B.
+   ========================================== */
+
+/* ---------- Panels: cards, dialogs, account pages ---------- */
+
+.app-main .nb-card,
+.app-main .account-card,
+.app-main .labels-card,
+.app-main .shared-card,
+.app-main .ai-answer,
+.app-main .ai-summary,
+.app-main .nb-dialog {
+    border: 1px solid var(--ui-border);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-glow);
+    backdrop-filter: blur(10px);
+}
+
+/* Note cards: a glowing star before the title, coloured by state */
+.app-main .nb-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.app-main .nb-card:hover,
+.app-main .nb-card:focus-within {
+    border-color: color-mix(in srgb, var(--ui-primary) 55%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--ui-primary) 30%, transparent), 0 12px 32px color-mix(in srgb, var(--ui-primary) 16%, transparent);
+    transform: translateY(-2px);
+}
+
+.app-main .nb-card { --star-color: #a78bfa; }
+.app-main .nb-card.tone-pinned { --star-color: #f59e0b; border-color: color-mix(in srgb, #f59e0b 45%, transparent); }
+.app-main .nb-card.tone-shared { --star-color: #0ea5e9; }
+.app-main .nb-card.tone-locked { --star-color: #64748b; }
+
+.app-main .nb-card .nb-note-body strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.app-main .nb-card .nb-note-body strong::before {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--star-color);
+    box-shadow: 0 0 10px var(--star-color);
+}
+
+.app-main .nb-card.tone-locked .nb-note-body strong::before {
+    box-shadow: none;
+}
+
+.app-main .nb-card .nb-note-body {
+    flex: 1;
+}
+
+.app-main .nb-note-body strong {
+    font-size: 1.05rem;
+    letter-spacing: -0.005em;
+}
+
+.app-main .nb-content {
+    color: var(--ui-muted);
+}
+
+/* Cards with a custom note colour keep readable dark text */
+.app-main .nb-card[style*="background"] .nb-content {
+    color: rgba(23, 32, 51, 0.8);
+}
+
+.app-main .nb-labels span {
+    border: 1px solid var(--ui-border);
+    background: var(--ui-primary-soft);
+    color: var(--ui-primary);
+    font-family: var(--ui-mono);
+    font-size: 11px;
+}
+
+/* ---------- Section titles + toolbar ---------- */
+
+.app-main .nb-workspace {
+    margin-top: 4px;
+}
+
+.app-main .nb-section h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ui-primary);
+}
+
+.app-main .nb-toolbar h2 {
+    font-size: 34px;
+    letter-spacing: -0.02em;
+}
+
+/* Title + actions on the left, orbit on the right */
+.app-main .nb-toolbar-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "text  orbit"
+        "acts  orbit";
+    align-items: center;
+    row-gap: 18px;
+    column-gap: 24px;
+    padding: 8px 4px 4px;
+}
+
+.app-main .nb-toolbar-hero > div:first-child { grid-area: text; align-self: end; }
+.app-main .nb-toolbar-hero > .nb-actions { grid-area: acts; align-self: start; }
+.app-main .nb-toolbar-hero > .orbit-hero { grid-area: orbit; }
+
+@media (max-width: 760px) {
+    .app-main .nb-toolbar-hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "orbit" "text" "acts";
+        justify-items: start;
+    }
+
+    .app-main .nb-toolbar-hero > .orbit-hero { justify-self: center; }
+}
+
+.app-main .nb-toolbar > div > p {
+    color: var(--ui-muted);
+}
+
+/* ---------- Buttons: one style across A, B and C ---------- */
+
+.app-main .nb-workspace button,
+.app-main .nb-dialog button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ui-text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.app-main .nb-workspace button:hover:not(:disabled),
+.app-main .nb-dialog button:hover:not(:disabled) {
+    border-color: var(--ui-primary);
+    background: var(--ui-primary-soft);
+}
+
+/* Selected Grid/List: soft, so it never looks like the main action */
+.app-main .nb-workspace button[aria-pressed="true"] {
+    border-color: var(--ui-primary);
+    background: var(--ui-primary-soft);
+    color: var(--ui-primary);
+}
+
+.app-main .nb-workspace .nb-primary {
+    border-color: var(--ui-primary);
+    background: var(--ui-primary);
+    color: var(--ui-on-primary);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--ui-primary) 35%, transparent);
+}
+
+.app-main .nb-workspace .nb-primary:hover:not(:disabled) {
+    background: var(--ui-primary-hover);
+    color: var(--ui-on-primary);
+}
+
+.app-main .nb-workspace button:focus-visible,
+.app-main .nb-dialog button:focus-visible {
+    outline: none;
+    box-shadow: var(--ui-focus);
+}
+
+/* Grid / List as one segmented control */
+.app-main .nb-actions {
+    gap: 10px;
+}
+
+/* Card action buttons: compact icon-style pills */
+.app-main .nb-card-actions {
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--ui-border);
+}
+
+.app-main .nb-card-actions button {
+    min-width: 44px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+.app-main .nb-card-actions button.nb-danger:hover:not(:disabled) {
+    border-color: var(--ui-danger);
+    background: color-mix(in srgb, var(--ui-danger) 12%, transparent);
+    color: var(--ui-danger);
+}
+
+/* ---------- Editor: centred overlay, sheet on phones ---------- */
+
+.nb-editor-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 700;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+    overflow-y: auto;
+    background: rgba(2, 8, 18, 0.62);
+    backdrop-filter: blur(4px);
+    animation: ui-fade 0.15s ease-out;
+}
+
+.nb-editor-overlay .nb-editor-page {
+    width: min(760px, 100%);
+    max-width: 760px;
+    margin: 0;
+    padding: 22px 24px;
+    background: var(--ui-bg);
+    background-image: linear-gradient(var(--ui-surface), var(--ui-surface));
+    box-shadow: var(--ui-shadow);
+}
+
+.app-main .nb-editor-page > .nb-toolbar h2 {
+    font-size: 20px;
+}
+
+.app-main .nb-dialog label {
+    color: var(--ui-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.app-main .nb-dialog input,
+.app-main .nb-dialog textarea {
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--ui-surface-2) 55%, transparent);
+    color: var(--ui-text);
+    font-weight: 400;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.app-main .nb-dialog input:focus,
+.app-main .nb-dialog textarea:focus {
+    outline: none;
+    border-color: var(--ui-primary);
+    box-shadow: var(--ui-focus);
+}
+
+.app-main .nb-dialog input:first-of-type {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.app-main .nb-status {
+    color: var(--ui-muted);
+    font-family: var(--ui-mono);
+    font-size: 12px;
+}
+
+.app-main .nb-attachments h3,
+.app-main .note-label-picker h3,
+.app-main .note-label-picker legend {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ui-primary);
+}
+
+.app-main .nb-dialog input[type="file"] {
+    padding: 10px;
+    font-size: 13px;
+}
+
+.app-main .nb-dialog input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 14px;
+    border: 1px solid var(--ui-primary);
+    border-radius: 8px;
+    background: var(--ui-primary-soft);
+    color: var(--ui-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Lock + Share + Close in one row */
+.nb-editor-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 12px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--ui-border);
+}
+
+.nb-editor-tools .lock-controls {
+    display: contents;
+}
+
+.nb-editor-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.app-main .nb-editor-page .ai-summary {
+    margin-top: 12px;
+}
+
+@media (max-width: 599px) {
+    .nb-editor-overlay {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .nb-editor-overlay .nb-editor-page {
+        min-height: 100dvh;
+        border-radius: 0;
+        padding: 16px;
+    }
+
+    .nb-editor-tools > *,
+    .nb-editor-tools .lock-controls > * {
+        flex: 1 1 auto;
+    }
+}
+
+/* ---------- Search bar (A) in the header ---------- */
+
+.app-header .note-search-bar:focus-within {
+    border-color: var(--ui-primary);
+    box-shadow: var(--ui-focus);
+}
+
+.app-header .note-search-bar input::placeholder {
+    color: var(--ui-muted);
+}
+
+/* ---------- Primary buttons on A's pages ---------- */
+
+.app-main .account-primary,
+.app-main .labels-card button[type="submit"] {
+    background: var(--ui-primary);
+    color: var(--ui-on-primary);
+}
+
+/* The whole note body is a button (B): keep it plain text, not a pill */
+.app-main .nb-workspace .nb-card .nb-note-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    font-weight: 400;
+}
+
+.app-main .nb-workspace .nb-card .nb-note-body:hover:not(:disabled) {
+    border: 0;
+    background: transparent;
+}
+
+/* Verification banner (A) in HUD colours */
+:root[data-theme="dark"] .app-main .unverified-banner {
+    border-color: rgba(251, 191, 36, 0.45);
+    background: rgba(251, 191, 36, 0.08);
+    color: #fde68a;
+}
+
+:root[data-theme="dark"] .app-main .unverified-banner * {
+    color: inherit;
+}
+
+:root[data-theme="dark"] .app-main .unverified-banner button {
+    border-color: rgba(251, 191, 36, 0.6);
+    background: transparent;
+}
+
+
+/* ==========================================
+   NOTE CARD ACTION BUTTONS
+   ========================================== */
+
+/* Note content contrast */
+.app-main .nb-workspace .nb-card[style*="background"]
+.nb-note-body,
+
+.app-main .nb-workspace .nb-card[style*="background"]
+.nb-content {
+    color: inherit;
+    opacity: 1;
+}
+
+/* Action separator */
+.app-main .nb-workspace .nb-card[style*="background"]
+.nb-card-actions {
+    border-top: 1px dashed
+        color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* ==========================================
+   COMMON BUTTON STYLE
+   ========================================== */
+
+.app-main .nb-workspace .nb-card
+.nb-card-actions button {
+    padding: 12px 15px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* ==========================================
+   PIN BUTTON — INDIGO
+   ========================================== */
+
+.app-main .nb-workspace .nb-card
+.nb-card-actions button:first-of-type {
+    background: #eef0ff !important;
+    color: #312e81 !important;
+    border: 1px solid #818cf8 !important;
+}
+
+.app-main .nb-workspace .nb-card
+.nb-card-actions button:first-of-type:hover:not(:disabled) {
+    background: #e0e7ff !important;
+    color: #3730a3 !important;
+    border-color: #6366f1 !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+/* ==========================================
+   DELETE BUTTON — ROSE RED
+   ========================================== */
+
+.app-main .nb-workspace .nb-card
+.nb-card-actions button:last-of-type {
+    background: #fff1f2 !important;
+    color: #9f1239 !important;
+    border: 1px solid #fb7185 !important;
+}
+
+.app-main .nb-workspace .nb-card
+.nb-card-actions button:last-of-type:hover:not(:disabled) {
+    background: #ffe4e6 !important;
+    color: #be123c !important;
+    border-color: #f43f5e !important;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 4px 12px rgba(244, 63, 94, 0.25);
+}
+
+/* ==========================================
+   CLICK EFFECT
+   ========================================== */
+
+.app-main .nb-workspace .nb-card
+.nb-card-actions button:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+/* Disabled buttons */
+.app-main .nb-workspace .nb-card
+.nb-card-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Keyboard accessibility */
+.app-main .nb-workspace .nb-card
+.nb-card-actions button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .app-main .nb-workspace .nb-card
+    .nb-card-actions button {
+        transition: none;
+    }
+
+    .app-main .nb-workspace .nb-card
+    .nb-card-actions button:hover:not(:disabled),
+
+    .app-main .nb-workspace .nb-card
+    .nb-card-actions button:active:not(:disabled) {
+        transform: none;
+    }
+}

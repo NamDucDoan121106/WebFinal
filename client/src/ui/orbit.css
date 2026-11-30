@@ -1,0 +1,193 @@
+/* Orbit visual layer: real note actions remain in NotesWorkspace. */
+@property --orbit-phase {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+}
+
+.nb-workspace { position: relative; }
+.orbit-starry-sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: .55;
+}
+:root[data-theme="dark"] .orbit-starry-sky { opacity: .9; }
+.sky-star {
+    position: absolute;
+    width: var(--sky-size);
+    height: var(--sky-size);
+    border-radius: 50%;
+    background: #6366f1;
+    box-shadow: 0 0 5px #818cf8;
+    animation: sky-twinkle var(--sky-speed) ease-in-out var(--sky-delay) infinite;
+}
+:root[data-theme="dark"] .sky-star { background: #dbeafe; box-shadow: 0 0 7px #a5b4fc; }
+.sky-star.bright { box-shadow: 0 0 9px 2px #818cf8; }
+@keyframes sky-twinkle {
+    0%, 100% { opacity: .22; transform: translate3d(0, 0, 0) scale(.75); }
+    50% { opacity: .95; transform: translate3d(4px, -8px, 0) scale(1.2); }
+}
+
+.orbit-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 43px 14px;
+}
+.orbit-kicker {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ui-primary);
+    text-align: center;
+}
+.orbit-overflow { font-size: 11px; color: var(--ui-muted); text-align: center; }
+.orbit-system {
+    --orbit-size: min(320px, 56vw);
+    position: relative;
+    width: var(--orbit-size);
+    height: var(--orbit-size);
+    margin-top: 24px;
+}
+.orbit-ring {
+    --radius: calc(var(--orbit-size) * .5);
+    --orbit-phase: 0deg;
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--orbit-line);
+    border-radius: 50%;
+    animation: orbit-turn 60s linear infinite;
+    pointer-events: none;
+}
+.orbit-outer { border-style: dashed; }
+.orbit-middle {
+    --radius: calc(var(--orbit-size) * .34);
+    inset: 16%; animation-duration: 38s; animation-direction: reverse;
+}
+.orbit-inner {
+    --radius: calc(var(--orbit-size) * .19);
+    inset: 31%; animation-duration: 22s;
+}
+/* One shared phase per ring. Counter-rotate each node so text remains upright,
+   including notes added while the ring is already moving. */
+.orbit-node {
+    --angle: calc(var(--orbit-phase) + var(--node-angle));
+    --star-color: #a78bfa;
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 0; height: 0;
+    transform: rotate(var(--angle)) translateX(var(--radius)) rotate(calc(0deg - var(--angle)));
+    pointer-events: none;
+}
+.orbit-node.tone-pinned { --star-color: #fbbf24; }
+.orbit-node.tone-shared { --star-color: #38bdf8; }
+.orbit-node.tone-locked { --star-color: #94a3b8; }
+/* Specificity deliberately exceeds the shared .nb-workspace button skin. */
+.app-main .nb-workspace .orbit-system .orbit-note-button {
+    position: absolute;
+    left: -22px; top: -22px;
+    width: 44px; height: 44px; min-height: 44px;
+    padding: 0; border: 0; border-radius: 50%;
+    display: grid; place-items: center;
+    background: transparent; box-shadow: none;
+    pointer-events: auto;
+    overflow: visible;
+}
+.app-main .nb-workspace .orbit-system .orbit-note-button:hover:not(:disabled) { background: transparent; box-shadow: none; }
+.app-main .nb-workspace .orbit-system .orbit-note-button:focus-visible { outline: 2px solid var(--star-color); outline-offset: 1px; }
+.app-main .nb-workspace .orbit-system .orbit-note-button:disabled { opacity: 1; cursor: default; }
+.orbit-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--star-color);
+    box-shadow: 0 0 6px 2px var(--star-color), 0 0 18px var(--star-color);
+}
+.tone-pinned .orbit-dot { width: 13px; height: 13px; }
+.tone-locked .orbit-dot { box-shadow: 0 0 4px var(--star-color); }
+.orbit-note-title {
+    position: absolute;
+    bottom: 34px; left: 50%; transform: translateX(-50%);
+    width: max-content; max-width: 86px;
+    padding: 3px 5px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    border: 1px solid color-mix(in srgb, var(--star-color) 55%, transparent);
+    border-radius: 5px;
+    background: var(--ui-bg); color: var(--ui-text);
+    font: 600 10px/1.2 system-ui, sans-serif;
+    pointer-events: none;
+}
+.orbit-ring:hover, .orbit-ring:focus-within { z-index: 4; }
+.orbit-node:hover, .orbit-node:focus-within { z-index: 3; }
+.orbit-note-button:hover .orbit-dot, .orbit-note-button:focus-visible .orbit-dot { transform: scale(1.3); }
+.orbit-note-button:hover .orbit-note-title, .orbit-note-button:focus-visible .orbit-note-title {
+    border-color: var(--star-color); box-shadow: 0 0 12px color-mix(in srgb, var(--star-color) 30%, transparent);
+}
+.orbit-system:hover .orbit-ring, .orbit-system:focus-within .orbit-ring { animation-play-state: paused; }
+@keyframes orbit-turn { from { --orbit-phase: 0deg; } to { --orbit-phase: 360deg; } }
+
+.orbit-planet {
+    position: absolute; inset: 39%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 32% 28%, #e0f2fe, #38bdf8 38%, #4338ca 78%, #1e1b4b);
+    box-shadow: 0 0 40px rgba(56,189,248,.55), inset -10px -8px 20px rgba(2,6,23,.7);
+    animation: planet-glow 4s ease-in-out infinite;
+}
+.orbit-planet-ring {
+    position: absolute; left: 33%; right: 33%; top: 46%; height: 8%;
+    border-radius: 50%; border: 2px solid rgba(199,210,254,.65);
+    transform: rotate(-16deg); pointer-events: none;
+}
+@keyframes planet-glow {
+    0%,100% { box-shadow: 0 0 34px rgba(56,189,248,.45), inset -10px -8px 20px rgba(2,6,23,.7); }
+    50% { box-shadow: 0 0 60px rgba(56,189,248,.75), inset -10px -8px 20px rgba(2,6,23,.7); }
+}
+/* Ambient light streaks move toward the planet; they are decorative, not notes. */
+.orbit-energy { position: absolute; inset: 0; pointer-events: none; }
+.orbit-ray { position: absolute; left: 50%; top: 50%; transform: rotate(var(--ray-angle)); }
+.orbit-ray i {
+    position: absolute; width: 38px; height: 2px; border-radius: 4px;
+    background: linear-gradient(90deg, #c7d2fe, transparent);
+    animation: energy-in 7.8s ease-in var(--ray-delay) infinite;
+}
+@keyframes energy-in {
+    0%, 66% { opacity: 0; transform: translateX(calc(var(--orbit-size) * .46)); }
+    70% { opacity: .75; }
+    92%, 100% { opacity: 0; transform: translateX(8px); }
+}
+/* On a successful first save, reveal the new star after an incoming burst. */
+.orbit-flight { display: none; pointer-events: none; }
+.orbit-launch .orbit-flight { display: block; position: absolute; transform: rotate(var(--angle)); }
+.orbit-flight i {
+    position: absolute; width: 32px; height: 3px; border-radius: 8px;
+    background: linear-gradient(90deg, white, var(--star-color), transparent);
+    box-shadow: 0 0 9px var(--star-color);
+    opacity: 0;
+    animation: note-in 1.5s ease-out forwards;
+}
+.orbit-flight i:nth-child(2) { height: 1px; animation-delay: 100ms; margin-top: -7px; }
+.orbit-flight i:nth-child(3) { height: 1px; animation-delay: 200ms; margin-top: 7px; }
+.orbit-launch .orbit-dot, .orbit-launch .orbit-note-title { animation: note-reveal 1.7s ease-out both; }
+@keyframes note-in {
+    0% { opacity: 0; transform: translateX(38px) scaleX(1.5); }
+    15% { opacity: 1; }
+    75% { opacity: .9; }
+    100% { opacity: 0; transform: translateX(0) scaleX(.25); }
+}
+@keyframes note-reveal { 0%, 60% { opacity: 0; } 78% { opacity: 1; } 100% { opacity: 1; } }
+@media (max-width: 760px) {
+    .orbit-system { --orbit-size: min(280px, 56vw); }
+}
+@media (max-width: 599px) {
+    .orbit-hero { padding-inline: 36px; }
+    .orbit-note-title { max-width: 70px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sky-star, .orbit-ring, .orbit-planet, .orbit-ray i, .orbit-flight i,
+    .orbit-launch .orbit-dot, .orbit-launch .orbit-note-title { animation: none; }
+    .orbit-ray, .orbit-flight { display: none !important; }
+}

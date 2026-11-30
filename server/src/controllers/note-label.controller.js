@@ -9,6 +9,11 @@ import {
     noteLabelsSchema
 } from "../validators/note-label.validator.js";
 
+import {
+    UNLOCK_HEADER,
+    isUnlockTokenValid
+} from "../services/note-access.service.js";
+
 export async function updateNoteLabels(req, res) {
     const userId = req.auth.userId;
 
@@ -40,9 +45,16 @@ export async function updateNoteLabels(req, res) {
                     );
                 }
 
-                // Locked notes require coordination
-                // with the note security module.
-                if (notes[0].password_hash !== null) {
+                // Locked notes: require a valid unlock token
+                // from the note security module (Member C).
+                if (!isUnlockTokenValid(
+                    req.get(UNLOCK_HEADER),
+                    userId,
+                    {
+                        id: noteId,
+                        password_hash: notes[0].password_hash
+                    }
+                )) {
                     throw new AppError(
                         "Unlock the note before changing labels.",
                         423

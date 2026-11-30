@@ -1,0 +1,62 @@
+/* ==========================================
+   NOTE CARD CONTRAST
+   Improve readability and visual interaction
+   ========================================== */
+
+/* Default note card */
+.app-main .nb-workspace .nb-card {
+    color: var(--ui-text, var(--account-text));
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Note title */
+.app-main .nb-card .nb-note-body strong {
+    color: inherit;
+    font-weight: 700;
+}
+
+/* Note content */
+.app-main .nb-card .nb-note-body .nb-content {
+    color: inherit;
+    opacity: 0.95;
+}
+
+/* Custom note colors */
+.app-main .nb-workspace .nb-card[style*="background"]
+.nb-note-body {
+    color: inherit;
+}
+
+/* Labels */
+.app-main .nb-card .nb-labels span {
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    font-weight: 500;
+}
+
+/* Hover animation */
+.app-main .nb-workspace .nb-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.18);
+}
+
+/* Keyboard accessibility */
+.app-main .nb-card .nb-note-body:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .app-main .nb-workspace .nb-card {
+        transition: none;
+    }
+
+    .app-main .nb-workspace .nb-card:hover {
+        transform: none;
+    }
+}

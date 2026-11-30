@@ -4,6 +4,8 @@ import { prisma } from "./config/prisma.js";
 
 import { env } from "./config/env.js";
 
+import { initSocket } from "./realtime/socket.js";
+
 async function startServer() {
     try {
         await prisma.$connect();
@@ -26,7 +28,12 @@ async function startServer() {
             }
         );
 
+        // Member C: Socket.IO shares the same HTTP server and port.
+        const io = initSocket(server);
+
         function shutdown() {
+            io.close();
+
             server.close(async () => {
                 await prisma.$disconnect();
 
