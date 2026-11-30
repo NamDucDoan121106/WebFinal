@@ -55,13 +55,15 @@ app.use(helmet({
                 "'self'",
                 "data:",
                 "blob:",
-                "https://res.cloudinary.com"
+                "https://res.cloudinary.com",
+                "https://api.cloudinary.com"
             ],
 
             mediaSrc: [
                 "'self'",
                 "blob:",
-                "https://res.cloudinary.com"
+                "https://res.cloudinary.com",
+                "https://api.cloudinary.com"
             ]
         }
     }
@@ -146,6 +148,10 @@ app.use("/api/labels", (req, res, next) => {
 
 app.use("/api/labels", labelRoutes);
 
+app.use("/api/notes", (req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+});
 app.use("/api/notes", noteLabelRoutes);
 
 // Member C: password protection, sharing, AI.

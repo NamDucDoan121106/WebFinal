@@ -121,6 +121,9 @@ async function loadSearchableNotes(userId) {
 async function refreshStaleEmbeddings(notes) {
     const stale = notes.filter(note =>
         !note.embedding ||
+        !Array.isArray(note.embedding.vector) ||
+        note.embedding.vector.length !== 768 ||
+        !note.embedding.vector.every(Number.isFinite) ||
         note.embedding.updated_at < note.updated_at
     );
 

@@ -1,16 +1,13 @@
 import "dotenv/config";
 import { v2 as cloudinary } from "cloudinary";
+import { resolveCloudinarySettings } from "./cloudinary-settings.js";
+import { AppError } from "../middleware/error.middleware.js";
 
 export function getCloudinary() {
-    if (!process.env.CLOUDINARY_URL) {
-        throw new Error(
-            "Missing CLOUDINARY_URL configuration."
-        );
+    const resolved = resolveCloudinarySettings();
+    if (!resolved) {
+        throw new AppError("Cloudinary is not configured on this server.", 503);
     }
-
-    cloudinary.config({
-        secure: true
-    });
-
+    cloudinary.config(resolved.config);
     return cloudinary;
 }

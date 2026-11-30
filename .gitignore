@@ -32,3 +32,6 @@ Thumbs.db
 # Temporary files and uploads
 uploads/
 tmp/
+
+# Accidental nested copy from UI patch extraction
+client/client/

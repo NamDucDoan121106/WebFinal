@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../config/prisma.js';
+import { getCloudinary } from '../config/cloudinary.js';
 import { requireAuth } from '../middleware/auth.middleware.js';
 import { AppError } from '../middleware/error.middleware.js';
 import { uploadAttachments, uploadNoteFile, deleteNoteFile, attachmentForClient } from '../services/note-attachment.service.js';
@@ -143,10 +144,12 @@ router.put('/:id/offline-sync', noStore, requireAuth, async (req,res) => {
 // Verify ownership before accepting multipart uploads, then re-check in transaction.
 async function checkAttachmentAccess(req, res, next) {
   await withOwnedUnlockedNote(req, () => null);
+  getCloudinary(); // Fail before allocating multipart buffers if storage is not configured.
   next();
 }
 router.post('/:id/attachments', noStore, requireAuth, checkAttachmentAccess, (req, res, next) => {
   uploadAttachments(req, res, error => {
+    if (error?.code === 'LIMIT_FILE_SIZE') return next(new AppError('Each attachment must not exceed 10 MB.', 413));
     if (error) return next(new AppError(error.message || 'Invalid upload.', 400));
     next();
   });

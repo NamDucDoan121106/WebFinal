@@ -14,3 +14,6 @@ server/src/generated/prisma
 
 .vscode
 .idea
+
+# Accidental nested copy from UI patch extraction
+client/client/

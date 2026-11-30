@@ -95,6 +95,7 @@ export async function uploadUserAvatar(file, userId) {
         };
 
     } catch (error) {
+        if (error instanceof AppError) throw error;
         console.error(
             "Avatar upload failed:",
             error.code || error.name

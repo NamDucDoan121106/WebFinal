@@ -40,7 +40,7 @@ async function callGemini(path, body) {
     }
 
     if (!response.ok) {
-        console.error("Gemini error:", response.status, await response.text().catch(() => ""));
+        console.error("Gemini request failed; HTTP status:", response.status);
 
         throw new AppError("The AI service could not process this request.", 502);
     }
@@ -107,7 +107,7 @@ export async function embedTexts(texts, taskType) {
         }
     }
 
-    if (vectors.length !== texts.length) {
+    if (vectors.length !== texts.length || vectors.some(vector => !Array.isArray(vector) || vector.length !== 768 || !vector.every(Number.isFinite))) {
         throw new AppError("The AI service returned incomplete embeddings.", 502);
     }
 
@@ -115,6 +115,7 @@ export async function embedTexts(texts, taskType) {
 }
 
 export function cosineSimilarity(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length || !a.length || !a.every(Number.isFinite) || !b.every(Number.isFinite)) return 0;
     let dot = 0;
     let normA = 0;
     let normB = 0;

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { v2 as cloudinary } from 'cloudinary';
+import { getCloudinary } from '../config/cloudinary.js';
 import multer from 'multer';
 import { AppError } from '../middleware/error.middleware.js';
 
@@ -22,15 +22,6 @@ export const uploadAttachments = multer({
     cb(null, true);
   },
 }).array('files', 5);
-
-function configure() {
-  try {
-    const url = new URL(process.env.CLOUDINARY_URL || '');
-    if (url.protocol !== 'cloudinary:' || !url.username || !url.password || !url.hostname) throw new Error();
-    cloudinary.config({ cloud_name: url.hostname, api_key: decodeURIComponent(url.username), api_secret: decodeURIComponent(url.password), secure: true });
-    return url.hostname;
-  } catch { throw new AppError('Cloudinary is not configured on this server.', 503); }
-}
 
 // MIME from browser is not sufficient: check basic file signatures too.
 function validate(file) {
@@ -55,10 +46,11 @@ function validate(file) {
 
 export async function uploadNoteFile(file) {
   const { kind, ext } = validate(file);
-  const cloud = configure();
+  const cloudinary = getCloudinary();
+  const cloud = cloudinary.config().cloud_name;
   const publicId = `note_attachment_${randomUUID()}${kind === 'raw' ? '.' + ext : ''}`;
   const result = await new Promise((resolve, reject) => {
-    cloudinary.uploader.upload_stream({ public_id: publicId, resource_type: kind,
+    const stream = cloudinary.uploader.upload_stream({ public_id: publicId, resource_type: kind,
       type: 'authenticated', overwrite: false, timeout: 60000 }, (error, result) => {
       if (error || !result) {
         const cfg = cloudinary.config();
@@ -69,7 +61,9 @@ export async function uploadNoteFile(file) {
         console.error('[CLOUDINARY ERROR]', { status: error?.http_code, message });
         reject(new AppError('Attachment upload failed.', 502));
       } else resolve(result);
-    }).end(file.buffer);
+    });
+    stream.on('error', () => reject(new AppError('Attachment upload failed.', 502)));
+    stream.end(file.buffer);
   });
   // Use the returned identity, not a possibly signed delivery URL.
   let storageUrl;
@@ -100,7 +94,8 @@ export async function uploadNoteFile(file) {
 
 // Store canonical authenticated URL in the existing column, never a signed link.
 function locator(url) {
-  const cloud = configure();
+  const cloudinary = getCloudinary();
+  const cloud = cloudinary.config().cloud_name;
   let u;
   try { u = new URL(url); } catch { throw new AppError('Invalid attachment storage reference.', 500); }
   const unsupported = () => new AppError('Unsupported attachment storage reference.', 500);
@@ -120,12 +115,14 @@ function locator(url) {
   return { resource_type, publicId, format: resource_type === 'raw' ? undefined : m[2] };
 }
 export function attachmentForClient(row) {
+  const cloudinary = getCloudinary();
   const { publicId, format, resource_type } = locator(row.file_url);
   const options = { resource_type, type: 'authenticated', expires_at: Math.floor(Date.now() / 1000) + 600 };
   return { ...row, file_url: cloudinary.utils.private_download_url(publicId, format, { ...options, attachment: false }),
     download_url: cloudinary.utils.private_download_url(publicId, format, { ...options, attachment: true }) };
 }
 export async function deleteNoteFile(row) {
+  const cloudinary = getCloudinary();
   const { publicId, resource_type } = locator(row.file_url);
   let result;
   try { result = await cloudinary.uploader.destroy(publicId, { resource_type, type: 'authenticated', invalidate: true }); }
