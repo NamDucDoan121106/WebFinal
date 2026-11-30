@@ -1,0 +1,150 @@
+/* Orbit daylight contrast. Loaded after orbit.css; does not affect dark mode. */
+:root:not([data-theme="dark"]) .app-main .nb-workspace {
+    --orbit-line: #858dc4;
+}
+:root:not([data-theme="dark"]) .nb-workspace .orbit-starry-sky {
+    opacity: .88;
+}
+:root:not([data-theme="dark"]) .nb-workspace .sky-star {
+    width: max(2px, var(--sky-size));
+    height: max(2px, var(--sky-size));
+    background: #555bb9;
+    box-shadow: 0 0 4px rgba(79, 70, 229, .65);
+}
+:root:not([data-theme="dark"]) .nb-workspace .sky-star.bright {
+    width: max(3px, var(--sky-size));
+    height: max(3px, var(--sky-size));
+    background: #4338ca;
+    box-shadow: 0 0 6px 1px rgba(79, 70, 229, .45);
+}
+:root:not([data-theme="dark"]) .nb-workspace .orbit-system {
+    background: radial-gradient(circle, #c9e9ff 0%, #e3e8ff 42%, rgba(224,231,255,.55) 66%, transparent 73%);
+    border-radius: 50%;
+}
+:root:not([data-theme="dark"]) .nb-workspace .orbit-ring {
+    border-width: 1.5px;
+}
+:root:not([data-theme="dark"]) .nb-workspace .orbit-outer { border-color: #858dc4; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-middle { border-color: #6c7db5; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-inner { border-color: #527caa; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-planet-ring {
+    border-color: #5366a7;
+    box-shadow: 0 0 3px rgba(255,255,255,.75);
+}
+:root:not([data-theme="dark"]) .nb-workspace .orbit-kicker { color: #373e79; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-overflow { color: #414b6c; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-node { --star-color: #6d28d9; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-node.tone-pinned { --star-color: #b45309; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-node.tone-shared { --star-color: #0369a1; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-node.tone-locked { --star-color: #475569; }
+:root:not([data-theme="dark"]) .nb-workspace .orbit-dot {
+    outline: 1px solid #fff;
+    box-shadow: 0 0 6px 1px color-mix(in srgb, var(--star-color) 70%, transparent);
+}
+:root:not([data-theme="dark"]) .nb-workspace .orbit-note-title {
+    background: #fff;
+    color: #172033;
+    border-color: var(--star-color);
+    font-weight: 700;
+    box-shadow: 0 2px 5px rgba(30,41,59,.12);
+}
+:root:not([data-theme="dark"]) .nb-workspace .orbit-ray i {
+    background: linear-gradient(90deg, #4f46e5, #60a5fa, transparent);
+    height: 2px;
+}
+:root:not([data-theme="dark"]) .nb-workspace .orbit-flight i {
+    background: linear-gradient(90deg, var(--star-color), #60a5fa, transparent);
+}
+:root:not([data-theme="dark"]) .app-main .nb-toolbar h2 { color: #172033; }
+:root:not([data-theme="dark"]) .app-main .nb-toolbar > div > p { color: #414b6c; }
+:root:not([data-theme="dark"]) .app-main .nb-section h3 { color: #373e79; }
+:root:not([data-theme="dark"]) .app-main .nb-workspace .nb-actions > button:not(.nb-primary) {
+    background: #fff;
+    color: #28345b;
+    border-color: #8b96bd;
+}
+:root:not([data-theme="dark"]) .app-main .nb-workspace .nb-actions > button[aria-pressed="true"]:not(.nb-primary) {
+    background: #e0e7ff;
+    color: #3730a3;
+    border-color: #4f46e5;
+}
+:root:not([data-theme="dark"]) .app-main .nb-workspace .nb-actions > button:not(.nb-primary):hover:not(:disabled) {
+    background: #e0e7ff;
+    border-color: #4f46e5;
+}
+:root:not([data-theme="dark"]) .app-main .nb-workspace .nb-empty {
+    position: relative;
+    background: #fff;
+    border: 1px dashed #8b96bd;
+    color: #172033;
+    box-shadow: 0 4px 16px rgba(30,41,59,.05);
+}
+:root:not([data-theme="dark"]) .app-main .nb-workspace .nb-empty p { color: #414b6c; }
+
+/* ===== LIGHT MODE - HIGH CONTRAST ===== */
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-ring {
+    border-width: 2px !important;
+    opacity: 1 !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-outer {
+    border-color: #6366b5 !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-middle {
+    border-color: #5559a8 !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-inner {
+    border-color: #2563a6 !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-starry-sky {
+    opacity: 1 !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .sky-star {
+    min-width: 2.5px;
+    min-height: 2.5px;
+    background: #4338ca !important;
+    box-shadow: 0 0 3px #6366f1 !important;
+    filter: none !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .sky-star.bright {
+    min-width: 4px;
+    min-height: 4px;
+    background: #3730a3 !important;
+    box-shadow: 0 0 6px #6366f1 !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-ray i {
+    height: 3px !important;
+    background: linear-gradient(
+        90deg,
+        #3730a3,
+        #6366f1,
+        transparent
+    ) !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-dot {
+    box-shadow: 0 0 8px 2px var(--star-color) !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-note-title {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-weight: 700 !important;
+    border-width: 1.5px !important;
+    box-shadow: 0 2px 6px rgba(15,23,42,.18) !important;
+}
+
+:root:not([data-theme="dark"]) .nb-workspace .orbit-kicker {
+    color: #312e81 !important;
+    font-weight: 800 !important;
+}
+
+/* ===== END HIGH CONTRAST ===== */
+

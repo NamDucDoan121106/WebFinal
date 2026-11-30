@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import "./orbit.css";
+import "./orbit-light.css";
 
 const MAX_STARS = { inner: 8, middle: 10, outer: 14 };
 const RING_OFFSETS = { inner: 0, middle: 24, outer: 58 };
@@ -146,7 +147,7 @@ export default function OrbitHero({
       </div>
       {shown < count && (
         <small className="orbit-overflow">
-          {shown} stars shown · all notes in grid/list
+          {shown} stars shown Â· all notes in grid/list
         </small>
       )}
     </div>
